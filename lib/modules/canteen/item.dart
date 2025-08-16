@@ -206,7 +206,6 @@ class _Item_foodState extends State<Item_food> {
                              });
                          },
                        ).catchError((onError) {
-print("--f--f-f-f-f-f");
 print(onError);
                        });
                      }
@@ -478,14 +477,16 @@ print(onError);
       }
     }
     try {
-      if (double.parse(AppCubit.spending[0].canteenSpending
-          .toString()) >= sum) {
+      // if (double.parse(AppCubit.spending[0].canteenSpending
+      //     .toString()) >= sum) {
+      if(true){
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(
           content: SizedBox(child: Container(
               child: Center(
-                  child: Text(AppLocalizations.of(context)
-                      .translate('basket'), style:
+                  child: Text(AppCubit.product[ind].add!?AppLocalizations.of(context)
+                      .translate('basket'):AppLocalizations.of(context)
+                      .translate('removeBasket'), style:
                   const TextStyle(color: Colors.white,
                       fontWeight: FontWeight.bold,
                       fontSize: 14),
@@ -493,12 +494,25 @@ print(onError);
           shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(
                   Radius.circular(4))),
-          backgroundColor: const Color(0xff7cb13b),
+          backgroundColor: AppCubit.product[ind].add! ?const Color(0xff7cb13b):Color(
+              0xffb13b4d),
           behavior: SnackBarBehavior.floating,
           margin: const EdgeInsets.symmetric(
               horizontal: 20, vertical: 10),
         ));
-        canteen_banned.add(AppCubit.product[ind].id);
+
+        setState(() {
+
+          if(AppCubit.product[ind].add==true) {
+            canteen_banned.add(AppCubit.product[ind].id);
+            AppCubit.product[ind].add = false;
+          }
+          else{
+            canteen_banned.remove(AppCubit.product[ind].id);
+            AppCubit.product[ind].add = true;
+          }
+
+        });
       }
       else {
         ScaffoldMessenger.of(context)
@@ -641,7 +655,10 @@ print(onError);
     // else{
 
        bool show_add=true;
-
+       bool notAdd = false;  // Default value
+       if (AppCubit.product[ind] != null && AppCubit.product[ind]!.add != null) {
+         notAdd = AppCubit.product[ind]!.add!;
+       }
 
 
 
@@ -649,6 +666,7 @@ print(onError);
 
         String name='' ,price='',image='',type='' ;
         int id=0;
+
         if (filter.isEmpty)
           {
             name =AppCubit.product[ind].name.toString();
@@ -742,17 +760,19 @@ print(onError);
                     }
                     else {
                       checkItem( ind , price);
-                      print(price);
+
+
+                      // print(price);
                     }
 
                     //  Item_food
                   },
-                  child: SvgPicture.asset(
+                  child:AppCubit.product[ind]!.add! ? SvgPicture.asset(
                     "images/add_icon.svg",
                     height: 20,
                     width: 20,
                     color: const Color(0xff3c92d0),
-                  ),
+                  ):Icon(Icons.delete),
                 )),
               )
 

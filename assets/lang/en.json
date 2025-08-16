@@ -210,7 +210,7 @@
 	"next": "Next",
 	"spending": "specify the daily spending",
 	"spending_money": "Spending Money",
-	"daily_Spending": "Daily Spending",
+	"daily_Spending": "Daily total spending",
 	"Add_Allawnce": "Add Allawnce",
 	"food_Allergies": "Food Allergies",
 	"banned_Food": "Banned Food",
@@ -231,8 +231,9 @@
 	"ecanteen": "ECanteen",
 	"checked": "You can not send the absence request because your child has checked in the bus",
 	"basket": "1 item added to breakfast Basket",
-	"all_day": "Apply to All Days",
-	"all_ch": "Apply to All Children's",
+	"removeBasket": "1 item remove to breakfast Basket",
+	"all_day": "Apply to all days for this child",
+	"all_ch": "Apply to all children for this day",
 	"remove_data": "Are you sure you want to remove ?",
 	"mark": "Marks",
 	"SelectReason": "Select Reason",
@@ -244,7 +245,6 @@
 	"typeـaـmessage": "Type a message",
 	"no_mraks_added": "No Mraks added",
 	"external": "External Recourses",
-
 	"product_exceeded": "You cannot buy this product because you have exceeded the amount limit of ",
 	"products_total_amount": " and the total amount of bought products is "
 }

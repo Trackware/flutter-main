@@ -416,15 +416,15 @@ class _Create_CanteenState extends State<Create_Canteen> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
+                                    // Text(
+                                    //   AppCubit.spending[0].studentSpending.toString(),
+                                    //   style: TextStyle(
+                                    //       color: Colors.white,
+                                    //       fontSize: 22,
+                                    //       fontWeight: FontWeight.bold),
+                                    // ),
                                     Text(
-                                      AppCubit.spending[0].studentSpending.toString(),
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 22,
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                    Text(
-                                      "/"+ AppCubit.spending[0].canteenSpending.toString() +"JOD",
+                                       AppCubit.spending[0].canteenSpending.toString() +"JOD",
                                       style: TextStyle(
                                           color: Colors.white, fontSize: 12),
                                     ),

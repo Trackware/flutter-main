@@ -257,7 +257,6 @@ class AppCubit extends Cubit<AppStates> {
           (value) async {
             chatTeacher = ChatTeacher.fromJson(value.data);
             messages = chatTeacher!.result!.messages!;
-            print("---------"+messages.length.toString());
         emit(AppChat());
       },
     ).catchError((onError) {
@@ -300,7 +299,10 @@ class AppCubit extends Cubit<AppStates> {
 
   postChat( String std,String teacher_id,String message,List files) async {
     // CacheHelper.getBoolean(key: 'base_url')
-
+print(std);
+print(teacher_id);
+print(message);
+print(CacheHelper.getBoolean(key: 'base_url')+"post_chat");
     String? token;
 
     if (login_info?.authorization != null) {
@@ -310,6 +312,7 @@ class AppCubit extends Cubit<AppStates> {
 
       token = CacheHelper.getBoolean(key: 'authorization');
     }
+    print(token);
     await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"post_chat", data: {
       "jsonrpc":"2:0",
       "params":{
@@ -321,13 +324,13 @@ class AppCubit extends Cubit<AppStates> {
 
     }, token: token).then(
           (value) async {
-
+print(value.data);
 
         emit(AppChat());
       },
     ).catchError((onError) {
-      // print("------------------onError-");
-      // print(onError);
+      print("------------------onError-");
+      print(onError);
     });
   }
   getallConversation( String std) async {
@@ -352,7 +355,7 @@ class AppCubit extends Cubit<AppStates> {
 
     }, token: token).then(
           (value) async {
-
+            print(value.data);
             conversation = Conversation.fromJson(value.data);
 
             teachers = conversation!.result!.teachers!;
@@ -1455,7 +1458,8 @@ class AppCubit extends Cubit<AppStates> {
     await DioHelper.getData(url: Get_mark_student + student_id, token: token)
         .then(
           (value) async {
-
+            print(value.data);
+            print("---------------");
         markM = mark.fromJson(value.data);
         allExam = markM!.allExam!;
         code_yesr=markM!.code!;
@@ -1464,7 +1468,7 @@ class AppCubit extends Cubit<AppStates> {
         emit(AppClinicState());
       },
     ).catchError((onError) {
-
+print("llflfllflflflf");
       print(onError);
 
 

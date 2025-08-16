@@ -62,8 +62,9 @@ class Product {
   String? type;
   String? price;
   String? image;
+  bool ?add ;
 
-  Product({this.name, this.id, this.type, this.price, this.image});
+  Product({this.name, this.id, this.type, this.price, this.image,this.add});
 
   Product.fromJson(Map<String, dynamic> json) {
     name = json['name'];
@@ -71,6 +72,7 @@ class Product {
     type = json['type'];
     price = json['price'];
     image = json['image'];
+    add = true;
   }
 
   Map<String, dynamic> toJson() {
@@ -80,6 +82,7 @@ class Product {
     data['type'] = this.type;
     data['price'] = this.price;
     data['image'] = this.image;
+    data['add'] = this.add;
     return data;
   }
 }
