@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -11,7 +11,6 @@ import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sizer/sizer.dart';
 import 'package:udemy_flutter/localizations.dart';
-import 'package:udemy_flutter/models/kidsList.dart';
 import 'package:udemy_flutter/models/method.dart';
 import 'package:udemy_flutter/models/modelEvent.dart';
 import 'package:udemy_flutter/modules/cubit/cubit.dart';
@@ -52,13 +51,13 @@ class _FormEvents_newState extends State<FormEvents_new> {
     for (int i = 0; i < AppCubit.list_st.length; i++) {
       //
       setState(() {
-        MaterialPageRoute navigator=  MaterialPageRoute(
+        MaterialPageRoute navigator = MaterialPageRoute(
           builder: (context) => New_AllEvents(
-            std_id:  AppCubit.list_st[i].id.toString(),
+            std_id: AppCubit.list_st[i].id.toString(),
           ),
         );
-        student.add(student_list(i,  AppCubit.list_st[i],widget.std_id , navigator,context));
-
+        student.add(student_list(
+            i, AppCubit.list_st[i], widget.std_id, navigator, context));
       });
     }
     return BlocProvider(
@@ -457,8 +456,6 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                       fontFamily: 'Nunito',
                                       fontSize: 14,
                                       color: Color(0xff000000)))),
-
-
                           Expanded(
                               child: Container(
                                   padding: EdgeInsets.symmetric(
@@ -483,7 +480,6 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                       fontFamily: 'Nunito',
                                       fontSize: 14,
                                       color: Color(0xff000000)))),
-
                           Expanded(
                               child: Container(
                                   padding: EdgeInsets.symmetric(
@@ -817,13 +813,16 @@ class _FormEvents_newState extends State<FormEvents_new> {
                           padding: EdgeInsets.only(left: 10, right: 20),
                           height: 60,
                           child: DottedBorder(
-                            radius: Radius.circular(10),
-                            color: Color(0xffbbc7db),
-                            strokeWidth: 1,
-                            dashPattern: [10, 2],
+                            options: RectDottedBorderOptions(
+                              color: Color(0xffbbc7db),
+                              strokeWidth: 1,
+                              dashPattern: [10, 2],
+                            ),
+                            // radius: Radius.circular(10),
+
                             child: InkWell(
                               onTap: () async {
-                                if(!Platform.isAndroid) {
+                                if (!Platform.isAndroid) {
                                   FilePickerResult? result = await FilePicker
                                       .platform
                                       .pickFiles(allowMultiple: true);
@@ -1054,7 +1053,7 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                               // padding: EdgeInsets.only(left: 20),
                                               width: double.infinity,
                                               child: Text(
-                                               AppCubit.student_name,
+                                                AppCubit.student_name,
                                                 style: TextStyle(
                                                     fontSize: 14,
                                                     fontFamily: 'Nunito',
@@ -1066,8 +1065,7 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                             SizedBox(
                                               height: 10,
                                             ),
-
-                                                                                     ],
+                                          ],
                                         )
                                       ],
                                     ));
@@ -1143,11 +1141,11 @@ class _FormEvents_newState extends State<FormEvents_new> {
 
 //  method download any file and save
   Future<void> downloadFile(String url, String fileName) async {
-      var splitted = fileName.split('.');
-      if (splitted.length >= 2)
-        fileName = splitted[0].toString().split(' ')[0].toString() +
-            '.' +
-            splitted[1].toString();
+    var splitted = fileName.split('.');
+    if (splitted.length >= 2)
+      fileName = splitted[0].toString().split(' ')[0].toString() +
+          '.' +
+          splitted[1].toString();
 
     openAtta(url, context, fileName);
   }
@@ -1245,9 +1243,11 @@ class _FormEvents_newState extends State<FormEvents_new> {
                               padding: EdgeInsets.only(left: 10),
                               height: 100,
                               child: DottedBorder(
-                                color: Colors.grey,
-                                strokeWidth: 3,
-                                dashPattern: [10, 6],
+                                options: RectDottedBorderOptions(
+                                  color: Colors.grey,
+                                  strokeWidth: 3,
+                                  dashPattern: [10, 6],
+                                ),
                                 child: InkWell(
                                   onTap: () async {
                                     var status =
@@ -1360,7 +1360,6 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                           fontFamily: 'Nunito',
                                           fontSize: 24,
                                           color: Color(0xff3c92d0)))),
-
                             ],
                           ),
                           SizedBox(
@@ -1421,22 +1420,19 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                                   builder:
                                                       (context, setStateBu) {
                                                     return Container(
-
-
                                                       child:
                                                           SingleChildScrollView(
                                                         child: Column(
                                                           children: [
                                                             Row(
-
                                                               children: [
-
                                                                 // Container(alignment: Alignment.centerLeft,child:Text("Event",style: TextStyle(fontWeight: FontWeight.bold, fontFamily: 'Nunito',fontSize: 24,color:Color(0xff3c92d0)))) ,
                                                                 Expanded(
                                                                   child:
                                                                       Container(
-                                                                        // color: Colors.red,
-                                                                        width: double.infinity,
+                                                                    // color: Colors.red,
+                                                                    width: double
+                                                                        .infinity,
                                                                     alignment:
                                                                         Alignment
                                                                             .topRight,
@@ -1444,8 +1440,7 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                                                     child:
                                                                         InkWell(
                                                                       onTap:
-                                                                          () {
-                                                                      },
+                                                                          () {},
                                                                       child: IconButton(
                                                                           onPressed: () {
                                                                             Navigator.push(
@@ -1458,13 +1453,16 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                                                   ),
                                                                 ),
                                                               ],
-                                                              crossAxisAlignment: CrossAxisAlignment.end,
-                                                              mainAxisAlignment: MainAxisAlignment.end,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .end,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .end,
                                                             ),
                                                             SizedBox(
                                                               height: 10,
                                                             ),
-
                                                             Container(
                                                                 child: Image(
                                                                     image: AssetImage(
@@ -1493,12 +1491,9 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                                                         0xff3c92d0)),
                                                               ),
                                                             ),
-
-
                                                             SizedBox(
                                                               height: 10,
                                                             ),
-
                                                           ],
                                                         ),
                                                       ),
@@ -1506,7 +1501,6 @@ class _FormEvents_newState extends State<FormEvents_new> {
                                                   },
                                                 ),
                                               ));
-
                                     },
                                   ).catchError((onError) {});
                                 }
@@ -1541,6 +1535,4 @@ class _FormEvents_newState extends State<FormEvents_new> {
               ),
             ));
   }
-
-
 }

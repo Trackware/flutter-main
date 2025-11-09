@@ -131,13 +131,7 @@ class _Create_CanteenState extends State<Create_Canteen> {
                 return false;
               },
               child: UpgradeAlert(
-                upgrader: Upgrader(
-                    shouldPopScope: () => true,
-                    canDismissDialog: true,
-                    durationUntilAlertAgain: Duration(days: 1),
-                    dialogStyle: Platform.isIOS
-                        ? UpgradeDialogStyle.cupertino
-                        : UpgradeDialogStyle.material),
+                dialogStyle: UpgradeDialogStyle.cupertino,
                 child: Scaffold(
                   bottomNavigationBar:CustomBottomBar("images/icons8_four_squares.svg", "images/icons8_home6.svg", "images/picup_empty.svg", "images/icon_feather_search.svg","images/bus.svg", Color(0xff98aac9), Color(0xff3c92d0), Color(0xff98aac9), Color(0xff98aac9), Color(0xff98aac9)),
 

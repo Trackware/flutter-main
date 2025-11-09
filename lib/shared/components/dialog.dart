@@ -3,13 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
 import 'package:flutter_rounded_date_picker/flutter_rounded_date_picker.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_switch/flutter_switch.dart';
@@ -17,15 +15,13 @@ import 'package:flutter_time_picker_spinner/flutter_time_picker_spinner.dart';
 import 'package:lottie/lottie.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sizer/sizer.dart';
-
+import 'package:udemy_flutter/dependancies/flutter_animated_dialog/src/animated_dialog.dart';
 import 'package:udemy_flutter/localizations.dart';
 import 'package:udemy_flutter/models/modelLibrary.dart';
 import 'package:udemy_flutter/modules/cubit/cubit.dart';
 import 'package:udemy_flutter/modules/modulesOdoo/absence.dart';
-import 'package:udemy_flutter/modules/modulesOdoo/badges.dart';
 import 'package:udemy_flutter/modules/modulesOdoo/libary.dart';
 import 'package:udemy_flutter/modules/modulesOdoo/new_badges.dart';
-import 'package:udemy_flutter/modules/studet_details/detail.dart';
 import 'package:udemy_flutter/modules/studet_details/new_detail.dart';
 import 'package:udemy_flutter/shared/end_points.dart';
 import 'package:udemy_flutter/shared/local/cache_helper.dart';
@@ -762,7 +758,8 @@ class _dialog_absentState extends State<dialog_absent> {
                         MaterialButton(
                       child: Text(
                         AppLocalizations.of(context).translate('cancel'),
-                        style: const TextStyle(color: Colors.blue, fontSize: 12.5),
+                        style:
+                            const TextStyle(color: Colors.blue, fontSize: 12.5),
                       ),
                       onPressed: () => Navigator.pop(context),
                     ),
@@ -908,7 +905,8 @@ class _Dialog_badgesState extends State<Dialog_badges> {
               ? Container(
                   alignment: Alignment.centerLeft,
                   margin: const EdgeInsets.only(left: 30),
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: Image(
@@ -950,7 +948,8 @@ class _Dialog_badgesState extends State<Dialog_badges> {
               child: Container(
                 alignment: Alignment.centerLeft,
                 margin: const EdgeInsets.only(left: 30),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 child: DefaultTextStyle(
                     child: Text(
                       widget.description.toString(),
@@ -984,15 +983,23 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
   String type = CacheHelper.getBoolean(key: 'lang').toString().contains('ar')
       ? 'إختيار النوع'
       : 'Select Type';
-  String typeReason =  CacheHelper.getBoolean(key: 'lang').toString().contains('ar')?"اختر سبب":'Select Reason';
+  String typeReason =
+      CacheHelper.getBoolean(key: 'lang').toString().contains('ar')
+          ? "اختر سبب"
+          : 'Select Reason';
   bool isAbsence = false;
   bool isLeave = false;
   late DateTime fromDate;
   late DateTime fromTo;
-  String textFrom = CacheHelper.getBoolean(key: 'lang').toString().contains('ar')
-  ?"اختر التاريخ":'Select date' ;
-  String textTo =  CacheHelper.getBoolean(key: 'lang').toString().contains('ar')
-      ?"اختر التاريخ":'Select date' ;
+  String textFrom =
+      CacheHelper.getBoolean(key: 'lang').toString().contains('ar')
+          ? "اختر التاريخ"
+          : 'Select date';
+
+  String textTo = CacheHelper.getBoolean(key: 'lang').toString().contains('ar')
+      ? "اختر التاريخ"
+      : 'Select date';
+
   List file1 = [];
   TextEditingController note = TextEditingController();
   late Uint8List bytes;
@@ -1005,7 +1012,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
         backgroundColor: Colors.white,
         leadingWidth: double.infinity / 4,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 0),
+          padding:
+              const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 0),
           // padding:  EdgeInsets.symmetric(vertical: 20,horizontal: 40),
           child: Container(
             margin: const EdgeInsets.only(right: 20),
@@ -1026,7 +1034,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(left: 10, top: 20, bottom: 10, right: 5),
+            padding:
+                const EdgeInsets.only(left: 10, top: 20, bottom: 10, right: 5),
             child: Row(
               children: [
                 IconButton(
@@ -1106,8 +1115,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                 alignment: Alignment.centerLeft,
                 margin: const EdgeInsets.only(left: 20, right: 20),
                 decoration: BoxDecoration(
-                    border:
-                        Border.all(color: const Color(0xff00001f).withOpacity(.2)),
+                    border: Border.all(
+                        color: const Color(0xff00001f).withOpacity(.2)),
                     borderRadius: const BorderRadius.all(Radius.circular(5))),
                 // padding: EdgeInsets.only(left: 10),
                 child: DropdownButtonHideUnderline(
@@ -1228,7 +1237,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                     decoration: BoxDecoration(
                         border: Border.all(
                             color: const Color(0xff00001f).withOpacity(.2)),
-                        borderRadius: const BorderRadius.all(Radius.circular(5))),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(5))),
                     padding: const EdgeInsets.only(left: 15),
 
                     // clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -1236,7 +1246,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                       children: [
                         Expanded(
                             child: Container(
-                                margin: const EdgeInsets.only(left: 10, right: 10),
+                                margin:
+                                    const EdgeInsets.only(left: 10, right: 10),
                                 child: Text(textTo))),
                         Container(
                             margin: const EdgeInsets.only(left: 10, right: 10),
@@ -1345,14 +1356,16 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                     decoration: BoxDecoration(
                         border: Border.all(
                             color: const Color(0xff00001f).withOpacity(.2)),
-                        borderRadius: const BorderRadius.all(Radius.circular(8))),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(8))),
                     padding: const EdgeInsets.only(left: 15),
                     clipBehavior: Clip.antiAliasWithSaveLayer,
                     child: Row(
                       children: [
                         Expanded(
                             child: Container(
-                                margin: const EdgeInsets.only(left: 10, right: 10),
+                                margin:
+                                    const EdgeInsets.only(left: 10, right: 10),
                                 child: Text(textFrom))),
                         Container(
                             margin: const EdgeInsets.only(left: 10, right: 10),
@@ -1400,8 +1413,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                   alignment: Alignment.centerLeft,
                   margin: const EdgeInsets.only(left: 20, right: 20),
                   decoration: BoxDecoration(
-                      border:
-                          Border.all(color: const Color(0xff00001f).withOpacity(.2)),
+                      border: Border.all(
+                          color: const Color(0xff00001f).withOpacity(.2)),
                       borderRadius: const BorderRadius.all(Radius.circular(5))),
                   // padding: EdgeInsets.only(left: 10),
                   child: DropdownButtonHideUnderline(
@@ -1412,17 +1425,14 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                         style: Theme.of(context).textTheme.titleMedium,
                         hint: Text(AppLocalizations.of(context)
                             .translate('Select_Reason')),
-                        items: <String>[AppLocalizations.of(context)
-                            .translate('SelectReason')
-                        ,AppLocalizations.of(context)
-                              .translate('Sick')
-                         ,AppLocalizations.of(context)
-                              .translate('Accidental')
-                          ,
+                        items: <String>[
+                          AppLocalizations.of(context)
+                              .translate('SelectReason'),
+                          AppLocalizations.of(context).translate('Sick'),
+                          AppLocalizations.of(context).translate('Accidental'),
                           AppLocalizations.of(context)
                               .translate('Deathـofـrelative'),
-                        AppLocalizations.of(context)
-                              .translate('Other')
+                          AppLocalizations.of(context).translate('Other')
                         ].map((String value) {
                           return DropdownMenuItem<String>(
                             value: value,
@@ -1513,7 +1523,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                 visible: isAbsence || isLeave,
                 child: ListView.builder(
                     shrinkWrap: true,
-                    padding: const EdgeInsets.only(left: 20, right: 20, bottom: 10),
+                    padding:
+                        const EdgeInsets.only(left: 20, right: 20, bottom: 10),
                     itemCount: file1.length,
                     itemBuilder: (context, index) {
                       return InkWell(
@@ -1522,7 +1533,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                         child: Container(
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(3),
-                              border: Border.all(color: const Color(0xffbbc7db))),
+                              border:
+                                  Border.all(color: const Color(0xffbbc7db))),
                           child: Row(
                             children: [
                               Container(
@@ -1606,30 +1618,16 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                     padding: const EdgeInsets.only(left: 20, right: 20),
                     height: 60,
                     child: DottedBorder(
-                      radius: const Radius.circular(10),
-                      color: Colors.grey,
-                      strokeWidth: 1,
-                      dashPattern: [10, 2],
+                      options: RectDottedBorderOptions(
+                        color: Colors.grey,
+                        strokeWidth: 1,
+                        dashPattern: [10, 2],
+                      ),
+                      // radius: const Radius.circular(10),
+
                       child: InkWell(
                         onTap: () async {
-                          if(!Platform.isAndroid)
-                            {
-                              FilePickerResult? result = await FilePicker.platform
-                                  .pickFiles(allowMultiple: true);
-                              if (result == null) return;
-
-                              final file = result.files.first;
-                              final path = file.path;
-                              file1.clear();
-                              file1.add({
-                                "name": result.files.first.name,
-                                "size": result.files.first.size
-                              });
-                              bytes = File(path!).readAsBytesSync();
-                            }
-                          else{
-                          final deviceInfo =await DeviceInfoPlugin().androidInfo;
-                          if (deviceInfo.version.sdkInt! > 32 ) {
+                          if (!Platform.isAndroid) {
                             FilePickerResult? result = await FilePicker.platform
                                 .pickFiles(allowMultiple: true);
                             if (result == null) return;
@@ -1643,12 +1641,14 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                             });
                             bytes = File(path!).readAsBytesSync();
                           } else {
-                            var status = await Permission.storage.request();
-
-                            if (status.isGranted) {
-                              final result =
-                              await FilePicker.platform.pickFiles();
+                            final deviceInfo =
+                                await DeviceInfoPlugin().androidInfo;
+                            if (deviceInfo.version.sdkInt! > 32) {
+                              FilePickerResult? result = await FilePicker
+                                  .platform
+                                  .pickFiles(allowMultiple: true);
                               if (result == null) return;
+
                               final file = result.files.first;
                               final path = file.path;
                               file1.clear();
@@ -1657,8 +1657,23 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                                 "size": result.files.first.size
                               });
                               bytes = File(path!).readAsBytesSync();
+                            } else {
+                              var status = await Permission.storage.request();
+
+                              if (status.isGranted) {
+                                final result =
+                                    await FilePicker.platform.pickFiles();
+                                if (result == null) return;
+                                final file = result.files.first;
+                                final path = file.path;
+                                file1.clear();
+                                file1.add({
+                                  "name": result.files.first.name,
+                                  "size": result.files.first.size
+                                });
+                                bytes = File(path!).readAsBytesSync();
+                              }
                             }
-                          }
                           }
                         },
                         child: Container(
@@ -1681,7 +1696,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                                 Text(
                                     AppLocalizations.of(context)
                                         .translate('Upload_File'),
-                                    style: const TextStyle(color: Color(0xff98aac9))),
+                                    style: const TextStyle(
+                                        color: Color(0xff98aac9))),
                               ]),
                         ),
                       ),
@@ -1696,7 +1712,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                 margin: const EdgeInsets.symmetric(vertical: 2, horizontal: 20),
 
                 decoration: BoxDecoration(
-                    border: Border.all(color: const Color(0xff3c92d0), width: 2),
+                    border:
+                        Border.all(color: const Color(0xff3c92d0), width: 2),
                     color: const Color(0xff3c92d0),
                     borderRadius: BorderRadius.circular(10)),
                 width: double.infinity,
@@ -1793,7 +1810,8 @@ class _DialogTypeRequestState extends State<DialogTypeRequest> {
                 margin: const EdgeInsets.symmetric(vertical: 2, horizontal: 20),
                 height: 55,
                 decoration: BoxDecoration(
-                    border: Border.all(color: const Color(0xff3c92d0), width: 2.5),
+                    border:
+                        Border.all(color: const Color(0xff3c92d0), width: 2.5),
                     borderRadius: BorderRadius.circular(10)),
                 width: double.infinity,
                 // color: Colors.orange,
@@ -2417,8 +2435,8 @@ class _DialogTypeApsenceState extends State<DialogTypeApsence> {
             ),
             Container(
               alignment: Alignment.center,
-              padding:
-                  const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 10),
+              padding: const EdgeInsets.only(
+                  left: 20, right: 20, top: 10, bottom: 10),
               child: Text(
                 AppLocalizations.of(context).translate('has_successfully'),
                 style: const TextStyle(
@@ -2478,7 +2496,8 @@ class new_badges_dialogs extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15.0),
                         ),
-                        child: const Image(image: AssetImage('images/badge_da.png')),
+                        child: const Image(
+                            image: AssetImage('images/badge_da.png')),
                       ),
                       Stack(
                         children: [
@@ -2777,7 +2796,8 @@ class send_book extends StatelessWidget {
                       Container(
                           // color: Colors.red,
                           width: 500,
-                          child: const Text("Book Notification sent successfully ",
+                          child: const Text(
+                              "Book Notification sent successfully ",
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   fontSize: 16,
@@ -2852,7 +2872,8 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
         backgroundColor: Colors.white,
         leadingWidth: double.infinity / 4,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 20),
+          padding:
+              const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 20),
           // padding:  EdgeInsets.symmetric(vertical: 20,horizontal: 40),
           child: Container(
             child: Row(
@@ -2872,7 +2893,8 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(left: 10, top: 20, bottom: 10, right: 5),
+            padding:
+                const EdgeInsets.only(left: 10, top: 20, bottom: 10, right: 5),
             child: Row(
               children: [
                 IconButton(
@@ -2915,10 +2937,17 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
             Padding(
               padding: EdgeInsets.symmetric(vertical: 4.w, horizontal: 5.w),
               child: DropdownButtonFormField2<dynamic>(
-                buttonDecoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(width: 1, color: const Color(0xff98aac9))),
+                buttonStyleData: ButtonStyleData(
+                    height: 15.w,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                            width: 1, color: const Color(0xff98aac9)))),
+                // buttonDecoration: BoxDecoration(
+                //     color: Colors.white,
+                //     borderRadius: BorderRadius.circular(8),
+                //     border: Border.all(width: 1, color: const Color(0xff98aac9))),
                 decoration: InputDecoration(
                   isDense: true,
                   contentPadding: EdgeInsets.zero,
@@ -2934,21 +2963,26 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
                     ),
                   ],
                 ),
+                iconStyleData: IconStyleData(
+                    icon: const Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Colors.black,
+                      ),
+                    ),
+                    iconSize: 25),
 
-                icon: const Padding(
-                  padding: EdgeInsets.all(10.0),
-                  child: Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.black,
-                  ),
-                ),
-                iconSize: 25,
-                buttonHeight: 15.w,
+                // buttonHeight: 15.w,
 
                 // buttonPadding: const EdgeInsets.only(left: 20, right: 10),
-                dropdownDecoration: BoxDecoration(
+                dropdownStyleData: DropdownStyleData(
+                    decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                ),
+                )),
+                // dropdownDecoration: BoxDecoration(
+                //   borderRadius: BorderRadius.circular(8),
+                // ),
 
                 items: AppCubit.book_list
                     .map((item) => DropdownMenuItem(
@@ -3102,7 +3136,8 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
                 ),
               ),
               Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Text(
                     AppLocalizations.of(context).translate('soft_copy'),
                     style: const TextStyle(
@@ -3123,7 +3158,8 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
                         const EdgeInsets.symmetric(vertical: 2, horizontal: 20),
 
                     decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xff3c92d0), width: 2),
+                        border: Border.all(
+                            color: const Color(0xff3c92d0), width: 2),
                         color: const Color(0xff3c92d0),
                         borderRadius: BorderRadius.circular(10)),
                     width: double.infinity,
@@ -3171,8 +3207,8 @@ class _RequestBookDialogState extends State<RequestBookDialog> {
                         const EdgeInsets.symmetric(vertical: 2, horizontal: 20),
                     height: 55,
                     decoration: BoxDecoration(
-                        border:
-                            Border.all(color: const Color(0xff3c92d0), width: 2.5),
+                        border: Border.all(
+                            color: const Color(0xff3c92d0), width: 2.5),
                         borderRadius: BorderRadius.circular(10)),
                     width: double.infinity,
                     // color: Colors.orange,

@@ -1,11 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:firebase_database/firebase_database.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_holo_date_picker/widget/date_picker_widget.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,6 +14,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:sizer/sizer.dart';
+import 'package:udemy_flutter/dependancies/flutter_animated_dialog/src/animated_dialog.dart';
 import 'package:udemy_flutter/localizations.dart';
 import 'package:udemy_flutter/models/kidsList.dart';
 import 'package:udemy_flutter/modules/cubit/cubit.dart';
@@ -28,9 +28,6 @@ import 'package:udemy_flutter/shared/components/customWidget.dart';
 import 'package:udemy_flutter/shared/components/dialog.dart';
 import 'package:udemy_flutter/shared/end_points.dart';
 import 'package:udemy_flutter/shared/local/cache_helper.dart';
-import 'dart:ui' as ui;
-import 'dart:math';
-
 import 'package:udemy_flutter/shared/network/remote/dio_helper.dart';
 
 class Tracking extends StatefulWidget {
@@ -44,7 +41,9 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
   String? stuid, school_id;
   Timer? t;
   bool map = false;
-  final DBRef = FirebaseDatabase.instance.reference();
+
+  // final DBRef = FirebaseDatabase.instance.reference();
+  final DBRef = FirebaseDatabase.instance.ref();
   List<Map> student = [];
   bool isChecked = false;
   bool isRoundInfo = false;
@@ -87,13 +86,10 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
   LatLng currentLocation = _kGooglePlex.target;
 
   Future<void> location11() async {
-    if(Platform.isAndroid)
-    {
+    if (Platform.isAndroid) {
       Position? _myLocation = await LoctionService().currentLocationAnd();
       _animateCameraAnd(_myLocation!);
-    }
-    else
-    {
+    } else {
       LocationData? _myLocation = await LoctionService().currentLocation();
       _animateCamera(_myLocation!);
     }
@@ -130,21 +126,22 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
     long = homestLn;
     controller.animateCamera(CameraUpdate.newCameraPosition(_kGooglePlex));
   }
+
   Future<void> _animateCameraAnd(Position locationData) async {
     final GoogleMapController controller = await _controller.future;
     lat = locationData.latitude;
     long = locationData.longitude;
     Uint8List b1 = (await NetworkAssetBundle(
-        Uri.parse(AppCubit.list_st[0].avatar.toString()))
-        .load(
-        'https://trackware-schools.s3.eu-central-1.amazonaws.com/loction1.png'))
+                Uri.parse(AppCubit.list_st[0].avatar.toString()))
+            .load(
+                'https://trackware-schools.s3.eu-central-1.amazonaws.com/loction1.png'))
         .buffer
         .asUint8List();
 
     double homestL = double.parse(AppCubit.list_st[0].lat ?? "0");
     double homestLn = double.parse(AppCubit.list_st[0].long ?? "0");
     marker.add(Marker(
-      // draggable: true,
+        // draggable: true,
         icon: BitmapDescriptor.fromBytes(b1),
         markerId: MarkerId("0"),
         position: LatLng(homestL, homestLn)));
@@ -162,14 +159,14 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
     controller.animateCamera(CameraUpdate.newCameraPosition(_kGooglePlex));
   }
 
-  Future<void> _animateCameraSt(double lats,double longs) async {
+  Future<void> _animateCameraSt(double lats, double longs) async {
     final GoogleMapController controller = await _controller.future;
     lat = lats;
     long = longs;
     Uint8List b1 = (await NetworkAssetBundle(
-        Uri.parse(AppCubit.list_st[0].avatar.toString()))
-        .load(
-        'https://trackware-schools.s3.eu-central-1.amazonaws.com/loction1.png'))
+                Uri.parse(AppCubit.list_st[0].avatar.toString()))
+            .load(
+                'https://trackware-schools.s3.eu-central-1.amazonaws.com/loction1.png'))
         .buffer
         .asUint8List();
 
@@ -177,14 +174,14 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
     // double homestLn = double.parse(AppCubit.list_st[0].long ?? "0");
 
     marker.add(Marker(
-      // draggable: true,
+        // draggable: true,
         icon: BitmapDescriptor.fromBytes(b1),
         markerId: MarkerId("0"),
         position: LatLng(lat, long)));
     double l = double.parse(AppCubit.list_st[0].schoolLat ?? "0");
     double ln = double.parse(AppCubit.list_st[0].schoolLng ?? "0");
     marker.add(Marker(
-      // draggable: true,
+        // draggable: true,
         icon: BitmapDescriptor.fromBytes(b1),
         markerId: MarkerId("1"),
         position: LatLng(l, ln)));
@@ -398,7 +395,7 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                   ),
                 ),
               ),
-              body:  Container(
+              body: Container(
                 height: MediaQuery.of(context).size.height,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -410,40 +407,41 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                         children: [
                           map
                               ?
-                          // Expanded(
-                          //   child:
-                          Stack(
-                            children: [
-                              GoogleMap(
-                                mapType: MapType.hybrid,
-                                initialCameraPosition: _kGooglePlex,
-                                markers: marker,
-                                onMapCreated:
-                                    (GoogleMapController controller) {
-                                  _controller.complete(controller);
-                                },
-                                onCameraMove: (position) {
-                                  setState(() {
-                                    currentLocation = position.target;
-                                  });
-                                },
-                              ),
-                              Visibility(
-                                  visible: isRoundInfo,
-                                  child: info_round()),
-                            ],
-                          )
-                          // )
+                              // Expanded(
+                              //   child:
+                              Stack(
+                                  children: [
+                                    GoogleMap(
+                                      mapType: MapType.hybrid,
+                                      initialCameraPosition: _kGooglePlex,
+                                      markers: marker,
+                                      onMapCreated:
+                                          (GoogleMapController controller) {
+                                        _controller.complete(controller);
+                                      },
+                                      onCameraMove: (position) {
+                                        setState(() {
+                                          currentLocation = position.target;
+                                        });
+                                      },
+                                    ),
+                                    Visibility(
+                                        visible: isRoundInfo,
+                                        child: info_round()),
+                                  ],
+                                )
+                              // )
                               :
-                          // Expanded(
-                          //   child:
-                          Container(
-                              margin: EdgeInsets.only(top: MediaQuery.of(context).size.height/5),
-                              alignment: Alignment.topCenter,
-                              child: CustomLotte('assets/lang/bus.json')),
+                              // Expanded(
+                              //   child:
+                              Container(
+                                  margin: EdgeInsets.only(
+                                      top: MediaQuery.of(context).size.height /
+                                          5),
+                                  alignment: Alignment.topCenter,
+                                  child: CustomLotte('assets/lang/bus.json')),
                           // ),
                           DraggableScrollableSheet(
-
                             initialChildSize: .45,
                             minChildSize: .2,
                             maxChildSize: .97,
@@ -459,9 +457,12 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                                       ),
                                       child: Column(
                                         children: [
-
-                                          Visibility(visible: isstudent, child: studentTracking()),
-                                          Visibility(visible: isAbs, child: infoAbsent()),
+                                          Visibility(
+                                              visible: isstudent,
+                                              child: studentTracking()),
+                                          Visibility(
+                                              visible: isAbs,
+                                              child: infoAbsent()),
                                           SizedBox(
                                             height: 60.h,
                                           ),
@@ -474,7 +475,6 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                         ],
                       ),
                     )
-
                   ],
                 ),
               ),
@@ -642,12 +642,10 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
           var lat = listDetail1.schoolLat;
           var lon = listDetail1.schoolLng;
 
-
           var school_name = listDetail1.db.toString();
           var round_id = listDetail1.roundId.toString();
 
           if (listDetail1.isActive == true && activityType == 'in') {
-
             if (activityType != 'out' ||
                 !activityType.toString().contains('show') ||
                 !activityType.toString().contains('absent')) {
@@ -659,11 +657,11 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
               });
               // print(listDetail1.showMap);
               if (listDetail1.showMap == true) {
-
                 setState(() {
                   map = true;
                 });
-                _animateCameraSt(double.parse(listDetail1.lat ?? "0"),double.parse(listDetail1.long ?? "0"));
+                _animateCameraSt(double.parse(listDetail1.lat ?? "0"),
+                    double.parse(listDetail1.long ?? "0"));
                 t = Timer.periodic(new Duration(seconds: 5), (timer) {
                   getLoctionBus(lat, lon, school_name.toString(), round_id);
                 });
@@ -673,8 +671,7 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                 });
               }
             }
-          }
-          else {
+          } else {
             setState(() {
               map = false;
             });
@@ -804,7 +801,6 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
       ),
       InkWell(
         onTap: () async {
-          
           if (isStudentInRound) {
             showModalBottomSheet(
               isScrollControlled: true,
@@ -863,7 +859,6 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                                               key: 'authorization'))
                                       .then(
                                     (value) {
-
                                       if (value.data
                                           .toString()
                                           .toLowerCase()
@@ -883,27 +878,28 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
                                         //
                                         //     context: context, builder: (context) => send_abs());
                                       } else {
-                                        if(value.data.toString().contains('checked'))
-                                          {
-                                            showDialog(
-                                              context: context,
-                                              builder: (context) => dialog(
-                                                  massage:AppLocalizations.of(context).translate('checked')
-                                                  ,
-                                                  title: Text('')),
-                                            );
-                                          }
-                                        else
-                                          {
-                                            showDialog(
-                                              context: context,
-                                              builder: (context) => dialog(
-                                                  massage:AppLocalizations.of(context).translate('absent_request_because')
-                                                  ,
-                                                  title: Text('')),
-                                            );
-                                          }
-
+                                        if (value.data
+                                            .toString()
+                                            .contains('checked')) {
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) => dialog(
+                                                massage:
+                                                    AppLocalizations.of(context)
+                                                        .translate('checked'),
+                                                title: Text('')),
+                                          );
+                                        } else {
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) => dialog(
+                                                massage: AppLocalizations.of(
+                                                        context)
+                                                    .translate(
+                                                        'absent_request_because'),
+                                                title: Text('')),
+                                          );
+                                        }
                                       }
                                     },
                                   ).catchError((onError) {
@@ -1322,92 +1318,91 @@ class _TrackingState extends State<Tracking> with WidgetsBindingObserver {
     // DateTime now =new DateTime.now();
     // DateTime newDate=new DateTime.now();
     return StatefulBuilder(
-
-builder: (context, setState) {
-  return Container(
-    alignment: Alignment.center,
-    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Container(
-                margin: const EdgeInsets.symmetric(horizontal: 14),
-                alignment: Alignment.topCenter,
-                child: Text(
-                  AppLocalizations.of(context).translate('absentD'),
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Nunito',
-                    fontSize: 16,
-                  ),
-                )),
-          ],
-        ),
-        SizedBox(
-          height: 10,
-        ),
-        Container(
-          // margin: const EdgeInsets.symmetric(horizontal: 10),
-          // color: Colors.red,
-          height: 30,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
+      builder: (context, setState) {
+        return Container(
+          alignment: Alignment.center,
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Radio(
-                value: 'both',
-                groupValue: absent,
-                onChanged: (value) {
-                  setState(() {
-                    absent = value.toString();
-                  });
-                },
+              Row(
+                children: [
+                  Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 14),
+                      alignment: Alignment.topCenter,
+                      child: Text(
+                        AppLocalizations.of(context).translate('absentD'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontFamily: 'Nunito',
+                          fontSize: 16,
+                        ),
+                      )),
+                ],
               ),
-              Expanded(
-                  child:
-                  Text(AppLocalizations.of(context).translate('whole'))),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                // margin: const EdgeInsets.symmetric(horizontal: 10),
+                // color: Colors.red,
+                height: 30,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Radio(
+                      value: 'both',
+                      groupValue: absent,
+                      onChanged: (value) {
+                        setState(() {
+                          absent = value.toString();
+                        });
+                      },
+                    ),
+                    Expanded(
+                        child: Text(
+                            AppLocalizations.of(context).translate('whole'))),
+                  ],
+                ),
+              ),
+              Container(
+                height: 30,
+                // margin: const EdgeInsets.symmetric(horizontal: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Radio(
+                      value: 'pick',
+                      groupValue: absent,
+                      onChanged: (value) {
+                        setState(() {
+                          // print(absent);
+                          absent = value.toString();
+                        });
+                      },
+                    ),
+                    Expanded(
+                        child: Text(
+                            AppLocalizations.of(context).translate('during'))),
+                  ],
+                ),
+              ),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10),
+                child: DatePickerWidget(
+                  looping: false,
+                  firstDate: DateTime(now.year, now.month, now.day),
+                  initialDate: DateTime(now.year, now.month, now.day),
+                  lastDate: DateTime(now.year + 10, now.month, now.day),
+                  onChange: (dateTime, selectedIndex) {
+                    newDate = dateTime;
+                  },
+                ),
+              ),
             ],
           ),
-        ),
-        Container(
-          height: 30,
-          // margin: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Radio(
-                value: 'pick',
-                groupValue: absent,
-                onChanged: (value) {
-                  setState(() {
-                    // print(absent);
-                    absent = value.toString();
-                  });
-                },
-              ),
-              Expanded(
-                  child:
-                  Text(AppLocalizations.of(context).translate('during'))),
-            ],
-          ),
-        ),
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 10),
-          child: DatePickerWidget(
-            looping: false,
-            firstDate: DateTime(now.year, now.month, now.day),
-            initialDate: DateTime(now.year, now.month, now.day),
-            lastDate: DateTime(now.year + 10, now.month, now.day),
-            onChange: (dateTime, selectedIndex) {
-              newDate = dateTime;
-            },
-          ),
-        ),
-      ],
-    ),
-  );
-},
+        );
+      },
     );
   }
 }

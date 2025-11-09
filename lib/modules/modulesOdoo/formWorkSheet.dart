@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -12,6 +12,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:sizer/sizer.dart';
 import 'package:udemy_flutter/localizations.dart';
 import 'package:udemy_flutter/models/method.dart';
+import 'package:udemy_flutter/models/modelFormWorkSheet.dart';
 import 'package:udemy_flutter/modules/cubit/cubit.dart';
 import 'package:udemy_flutter/modules/cubit/states.dart';
 import 'package:udemy_flutter/modules/home/new_home.dart';
@@ -20,7 +21,6 @@ import 'package:udemy_flutter/modules/webview/webview_login.dart';
 import 'package:udemy_flutter/shared/components/customWidget.dart';
 import 'package:udemy_flutter/shared/end_points.dart';
 import 'package:udemy_flutter/shared/local/cache_helper.dart';
-import 'package:udemy_flutter/models/modelFormWorkSheet.dart';
 import 'package:udemy_flutter/shared/network/remote/dio_helper.dart';
 import 'package:udemy_flutter/shared/shareWid.dart';
 
@@ -52,12 +52,13 @@ class _FormWorksheetsState extends State<FormWorksheets> {
     for (int i = 0; i < AppCubit.list_st.length; i++) {
       //
       setState(() {
-        MaterialPageRoute navigator=  MaterialPageRoute(
-          builder: (context) =>         AllWorksheets(
+        MaterialPageRoute navigator = MaterialPageRoute(
+          builder: (context) => AllWorksheets(
             std_id: AppCubit.list_st[i].id.toString(),
           ),
         );
-        student.add(student_list(i,  AppCubit.list_st[i],widget.std_id , navigator,context));
+        student.add(student_list(
+            i, AppCubit.list_st[i], widget.std_id, navigator, context));
       });
     }
     return BlocProvider(
@@ -66,19 +67,16 @@ class _FormWorksheetsState extends State<FormWorksheets> {
       child: BlocConsumer<AppCubit, AppStates>(
         builder: (context, state) {
           return WillPopScope(
-            onWillPop: ()async {
+            onWillPop: () async {
               Reset.clear_searhe();
               if (AppCubit.back_home) {
                 AppCubit.back_home = false;
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                      builder: (context) => Hiome_Kids()),
+                  MaterialPageRoute(builder: (context) => Hiome_Kids()),
                 );
               } else {
-
                 Navigator.of(context).pop();
-
               }
               return false;
             },
@@ -112,7 +110,8 @@ class _FormWorksheetsState extends State<FormWorksheets> {
                                       builder: (context) => Hiome_Kids()),
                                 );
                               } else {
-                               await AppCubit()..getAllWorksheets(widget.std_id);
+                                await AppCubit()
+                                  ..getAllWorksheets(widget.std_id);
                                 Navigator.of(context).pop();
                               }
                             },
@@ -123,8 +122,13 @@ class _FormWorksheetsState extends State<FormWorksheets> {
                         ),
                         Container(
                           child: Text(
-                              AppLocalizations.of(context).translate('Homework'),
-                              style: TextStyle(color:Color(0xff3c92d0),fontSize: 28,fontWeight: FontWeight.bold, fontFamily: 'Nunito'   )),
+                              AppLocalizations.of(context)
+                                  .translate('Homework'),
+                              style: TextStyle(
+                                  color: Color(0xff3c92d0),
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: 'Nunito')),
                         ),
                       ],
                     ),
@@ -132,8 +136,8 @@ class _FormWorksheetsState extends State<FormWorksheets> {
                 ),
                 actions: [
                   Padding(
-                    padding:
-                        EdgeInsets.only(left: 10, top: 20, bottom: 10, right: 20),
+                    padding: EdgeInsets.only(
+                        left: 10, top: 20, bottom: 10, right: 20),
                     child: Row(
                       children: [
                         CircleAvatar(
@@ -368,7 +372,8 @@ class _FormWorksheetsState extends State<FormWorksheets> {
                                       child: Container(
                                           padding: EdgeInsets.symmetric(
                                               horizontal: 10, vertical: 10),
-                                          child: Text(ass.teacherName.toString(),
+                                          child: Text(
+                                              ass.teacherName.toString(),
                                               style: TextStyle(
                                                   fontWeight: FontWeight.normal,
                                                   fontFamily: 'Nunito',
@@ -385,17 +390,32 @@ class _FormWorksheetsState extends State<FormWorksheets> {
                 ],
               ),
             ),
-            getBox(AppLocalizations.of(context).translate('Details'), '',ass.subject.toString() ,ass.description.toString(), context,true),
+            getBox(
+                AppLocalizations.of(context).translate('Details'),
+                '',
+                ass.subject.toString(),
+                ass.description.toString(),
+                context,
+                true),
             Visibility(
-              visible: ass.howmorkList!.length>0,
-              child:getAtthmint(ass.homeworkName.toString(), ass.link.toString(),ass.howmorkList!),
+              visible: ass.howmorkList!.length > 0,
+              child: getAtthmint(ass.homeworkName.toString(),
+                  ass.link.toString(), ass.howmorkList!),
             ),
-            Visibility(visible:ass.externalLink.toString().isNotEmpty ,
-                child: getBox(AppLocalizations.of(context).translate('external'), ass.externalLink.toString(),ass.subject.toString() ,'', context,false)),
+            Visibility(
+                visible: ass.externalLink.toString().isNotEmpty,
+                child: getBox(
+                    AppLocalizations.of(context).translate('external'),
+                    ass.externalLink.toString(),
+                    ass.subject.toString(),
+                    '',
+                    context,
+                    false)),
 
-
-            Visibility(visible:ass.teacherNote.toString().isNotEmpty ,
-                child: getBox(AppLocalizations.of(context).translate('Note'), ass.teacherNote.toString(),'' ,'', context,false)),
+            Visibility(
+                visible: ass.teacherNote.toString().isNotEmpty,
+                child: getBox(AppLocalizations.of(context).translate('Note'),
+                    ass.teacherNote.toString(), '', '', context, false)),
             // getBoxTeacher(ass.teacherName.toString() ,ass.teacherPosition.toString(), ass.teacherImage.toString(), context),
 
             //  ListView.builder(itemBuilder: (context, index) => getAtthmint(ass.homeworkName.toString()  ,ass.link.toString()),itemCount: ass.howmorkList!.length)
@@ -517,50 +537,52 @@ class _FormWorksheetsState extends State<FormWorksheets> {
                           padding: EdgeInsets.only(left: 10, right: 15),
                           height: 60,
                           child: DottedBorder(
-                            radius: Radius.circular(10),
-                            color: Colors.grey,
-                            strokeWidth: 1,
-                            dashPattern: [10, 2],
+                            options: RectDottedBorderOptions(
+                              color: Colors.grey,
+                              strokeWidth: 1,
+                              dashPattern: [10, 2],
+                            ),
+                            // radius: Radius.circular(10),
                             child: InkWell(
                               onTap: () async {
                                 if (ass.end.toString().isEmpty ||
                                     ass.end != 'True') {
+                                  if (!Platform.isAndroid) {
+                                    FilePickerResult? result = await FilePicker
+                                        .platform
+                                        .pickFiles(allowMultiple: true);
+                                    if (result == null) return;
+                                    Map<String, dynamic> data = {};
 
-                                  if(!Platform.isAndroid)
-                                    {
-                                      FilePickerResult? result = await FilePicker.platform.pickFiles(allowMultiple: true);
-                                      if (result == null) return;
-                                      Map<String, dynamic> data = {};
+                                    for (int i = 0; i < result.count; i++) {
+                                      data['name'] = result.files[i].name;
+                                      data['size'] = result.files[i].size;
+                                      data['file'] = base64Encode(
+                                          File(result.files[i].path!)
+                                              .readAsBytesSync());
+                                      data['base_url'] = CacheHelper.getBoolean(
+                                          key: 'base_url');
+                                      // setStateBu((){
+                                      setState(() {
+                                        file.add(data);
 
-                                      for (int i = 0; i < result.count; i++) {
-                                        data['name'] = result.files[i].name;
-                                        data['size'] = result.files[i].size;
-                                        data['file'] = base64Encode(
-                                            File(result.files[i].path!)
-                                                .readAsBytesSync());
-                                        data['base_url'] =
-                                            CacheHelper.getBoolean(key: 'base_url');
-                                        // setStateBu((){
-                                        setState(() {
-                                          file.add(data);
-
-                                          if (file.length > 0)
-                                            flg = true;
-                                          else
-                                            flg = false;
-                                        });
-                                        // });
-                                      }
+                                        if (file.length > 0)
+                                          flg = true;
+                                        else
+                                          flg = false;
+                                      });
+                                      // });
                                     }
-else {
-                                    final deviceInfo = await DeviceInfoPlugin().androidInfo;
+                                  } else {
+                                    final deviceInfo =
+                                        await DeviceInfoPlugin().androidInfo;
                                     if (deviceInfo.version.sdkInt! > 32) {
                                       // var  permissionaudio = await Permission.storage.request().isGranted;
                                       // print(permissionaudio);
                                       // print("--------------");
-                                      FilePickerResult? result = await FilePicker
-                                          .platform.pickFiles(
-                                          allowMultiple: true);
+                                      FilePickerResult? result =
+                                          await FilePicker.platform
+                                              .pickFiles(allowMultiple: true);
                                       if (result == null) return;
                                       Map<String, dynamic> data = {};
 
@@ -586,7 +608,7 @@ else {
                                       }
                                     } else {
                                       var status =
-                                      await Permission.storage.request();
+                                          await Permission.storage.request();
                                       if (status.isGranted) {
                                         final result = await FilePicker.platform
                                             .pickFiles(allowMultiple: true);
@@ -616,10 +638,6 @@ else {
                                       }
                                     }
                                   }
-
-
-
-
                                 }
                               },
                               child: Container(
@@ -729,111 +747,111 @@ else {
       ),
     );
   }
-Widget getAtthmint(String name  ,link, List<HowmorkList> howmorkList)
-{
-  return InkWell(
-    child: Card(
-      color: Colors.white,
-      margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8)),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: 5,
-            ),
 
-            Container(
-                child: Text(
-                    AppLocalizations.of(context)
-                        .translate('Homework_Attachment'),
-                    style: TextStyle(
-                        fontSize: 22,
-                        color: Color(0xff3c92d0),
-                        fontFamily: 'Nunito',
-                        fontWeight: FontWeight.w500))),
-            SizedBox(
-              height: 10,
-            ),
-
-
-            Container(
-              height: 15.h,
-              child: ListView.builder(itemBuilder: (context, index) =>  InkWell(
-                onTap: () {
-                  if(!howmorkList[index].type.toString().toLowerCase().contains('link'))
-                    {
-                      downloadFile(howmorkList[index].link.toString(),
-                          howmorkList[index]. name.toString());
-                    }
-                  else
-                    {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => WebView_Login1(howmorkList[index].link.toString()),
-                          ));
-                    }
-
-                },
-                child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(3),
-                        border: Border.all(color: Color(0xffbbc7db))),
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 5),
-                    margin:  EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 5),
-                    child: Row(
-                      children: [
-                        Image(image: AssetImage("images/pdf123.png")),
-                        SizedBox(
-                          width: 10,
+  Widget getAtthmint(String name, link, List<HowmorkList> howmorkList) {
+    return InkWell(
+      child: Card(
+        color: Colors.white,
+        margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 5,
+              ),
+              Container(
+                  child: Text(
+                      AppLocalizations.of(context)
+                          .translate('Homework_Attachment'),
+                      style: TextStyle(
+                          fontSize: 22,
+                          color: Color(0xff3c92d0),
+                          fontFamily: 'Nunito',
+                          fontWeight: FontWeight.w500))),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                height: 15.h,
+                child: ListView.builder(
+                    itemBuilder: (context, index) => InkWell(
+                          onTap: () {
+                            if (!howmorkList[index]
+                                .type
+                                .toString()
+                                .toLowerCase()
+                                .contains('link')) {
+                              downloadFile(howmorkList[index].link.toString(),
+                                  howmorkList[index].name.toString());
+                            } else {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => WebView_Login1(
+                                        howmorkList[index].link.toString()),
+                                  ));
+                            }
+                          },
+                          child: Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(color: Color(0xffbbc7db))),
+                              alignment: Alignment.center,
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 5),
+                              margin: EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 5),
+                              child: Row(
+                                children: [
+                                  Image(image: AssetImage("images/pdf123.png")),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                              howmorkList[index]
+                                                  .name
+                                                  .toString(),
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  fontFamily: 'Nunito',
+                                                  fontSize: 16,
+                                                  color: Colors.black))
+                                        ]),
+                                  ),
+                                  SvgPicture.asset(
+                                      "images/icons8_download_from_cloud.svg",
+                                      color: Color(0xffbbc7db)),
+                                ],
+                              )),
                         ),
-                        Expanded(
-                          child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
-                              children: [
-                                Text(howmorkList[index].name.toString(),
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontFamily: 'Nunito',
-                                        fontSize: 16,
-                                        color: Colors.black))
-                              ]),
-                        ),
-                        SvgPicture.asset(
-                            "images/icons8_download_from_cloud.svg",
-                            color: Color(0xffbbc7db)),
-                      ],
-                    )),
-              ),itemCount: howmorkList.length),
-            )
-
-          ,
-            SizedBox(
-              height: 5,
-            ),
-          ],
+                    itemCount: howmorkList.length),
+              ),
+              SizedBox(
+                height: 5,
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 
 //  method download any file and save
   Future<void> downloadFile(String url, String fileName) async {
-      var splitted = fileName.split('.');
-      if(splitted.length>=2)
-      fileName =splitted[0].toString().split(' ')[0].toString()+'.'+splitted[1].toString();
+    var splitted = fileName.split('.');
+    if (splitted.length >= 2)
+      fileName = splitted[0].toString().split(' ')[0].toString() +
+          '.' +
+          splitted[1].toString();
     openAtta(url, context, fileName);
-
-
   }
 
   void showDialodUplod() {
@@ -929,9 +947,11 @@ Widget getAtthmint(String name  ,link, List<HowmorkList> howmorkList)
                               padding: EdgeInsets.only(left: 10),
                               height: 100,
                               child: DottedBorder(
-                                color: Colors.grey,
-                                strokeWidth: 3,
-                                dashPattern: [10, 6],
+                                options: RectDottedBorderOptions(
+                                  color: Colors.grey,
+                                  strokeWidth: 3,
+                                  dashPattern: [10, 6],
+                                ),
                                 child: InkWell(
                                   onTap: () async {
                                     var status =

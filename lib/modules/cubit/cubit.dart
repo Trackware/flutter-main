@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,6 +28,7 @@ import 'package:udemy_flutter/models/modelCalendar.dart';
 import 'package:udemy_flutter/models/modelClinic.dart';
 import 'package:udemy_flutter/models/modelEvent.dart';
 import 'package:udemy_flutter/models/modelExam.dart';
+import 'package:udemy_flutter/models/modelFormWorkSheet.dart';
 import 'package:udemy_flutter/models/modelLibrary.dart';
 import 'package:udemy_flutter/models/product.dart';
 import 'package:udemy_flutter/models/school_moudle.dart';
@@ -38,14 +37,10 @@ import 'package:udemy_flutter/models/subCategory.dart';
 import 'package:udemy_flutter/models/timeTable.dart';
 import 'package:udemy_flutter/modules/cubit/states.dart';
 import 'package:udemy_flutter/modules/modulesOdoo/calendar.dart';
-
 import 'package:udemy_flutter/shared/badgesModel.dart';
-import 'package:http/http.dart' as http;
 import 'package:udemy_flutter/shared/end_points.dart';
 import 'package:udemy_flutter/shared/local/cache_helper.dart';
-import 'package:udemy_flutter/models/modelFormWorkSheet.dart';
 import 'package:udemy_flutter/shared/network/remote/dio_helper.dart';
-
 
 class AppCubit extends Cubit<AppStates> {
   AppCubit() : super(AppInitialState());
@@ -65,15 +60,17 @@ class AppCubit extends Cubit<AppStates> {
       isAllDay: true,
     )
   ]);
-  static String parent_id='';
-  static String url_att='';
+  static String parent_id = '';
+  static String url_att = '';
   static String trackware_school = 'images/trackware_school.png';
+
   // images/ic_new_logo.png
   static String new_logo = 'images/ic_new_logo.png';
+
   // static String new_logo = 'images/mobily.png';
   // static String trackware_school = 'images/mobily.png';
   static DateTime fromDate_odoo = DateTime.parse("2016-01-01 00:00:00");
-  static String typeAbs='';
+  static String typeAbs = '';
   static DateTime fromTo_odoo = DateTime.parse("2035-01-01 00:00:00");
   static late String selectedValue;
   static String student_name = '';
@@ -87,6 +84,7 @@ class AppCubit extends Cubit<AppStates> {
   static String stutes_notif = '';
   static bool filter = false;
   static bool filter_n = false;
+
   // filter_n
   static bool flag_req = false;
   static List file = [];
@@ -115,11 +113,11 @@ class AppCubit extends Cubit<AppStates> {
   static List<Menu> menu = [];
   static List<Category> category = [];
   static List<Product> product = [];
+
   //Menu
 
   // static List<Result_Allergies> Result_Allergies = [];
   // static List<BookBorrowed> borrowedBook = [];
-
 
   //bannedFood
   static String bannedFood = '';
@@ -141,11 +139,12 @@ class AppCubit extends Cubit<AppStates> {
   static List<DateIte> dateIte = [];
   static List<DataCat> dataCat = [];
   static List<DateItem> dateItem = [];
+
   //DateIte
 
   //book_list
-  Food_student?food_student;
-  Item_model?item_model;
+  Food_student? food_student;
+  Item_model? item_model;
   Kids_list? student;
   Conversation? conversation;
   AttUrl? attUrl;
@@ -155,8 +154,8 @@ class AppCubit extends Cubit<AppStates> {
   AllEvent? allEvent;
   Allergies? allergies;
   static Banned_student? banned_student;
-  Canteen_Student?canteen_Student;
-  Menu_Cat?menu_Cat;
+  Canteen_Student? canteen_Student;
+  Menu_Cat? menu_Cat;
   AllWorksheet? allWorksheet;
   ModelClinic? clinic;
   ModelAss? modelAss;
@@ -169,7 +168,7 @@ class AppCubit extends Cubit<AppStates> {
   static ResultUrl? resultUrl;
   InnerWeeklyPlan? innerWeeklyPlan;
   static List<Lines_time_table> list_tableTime = [];
-  TableTime?tableTime;
+  TableTime? tableTime;
   SettingModel? settingModel;
   static LoginModel? login_info;
   School? data_base, s;
@@ -201,7 +200,7 @@ class AppCubit extends Cubit<AppStates> {
   static String message_firbase = '';
   static bool flag_firbase = false;
   mark? markM;
-  static String code_yesr='';
+  static String code_yesr = '';
   static List<AllExam> allExam = [];
 
   String std_id = '';
@@ -235,8 +234,7 @@ class AppCubit extends Cubit<AppStates> {
     });
   }
 
-
-  getChat( String std,String teacher_id) async {
+  getChat(String std, String teacher_id) async {
     // CacheHelper.getBoolean(key: 'base_url')
 
     String? token;
@@ -246,27 +244,29 @@ class AppCubit extends Cubit<AppStates> {
     } else {
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"get_chat", data: {
-      "jsonrpc":"2:0",
-      "params":{
-        "student_id":std,
-        "teacher_id":teacher_id
-      }
-
-    }, token: token).then(
-          (value) async {
-            chatTeacher = ChatTeacher.fromJson(value.data);
-            messages = chatTeacher!.result!.messages!;
+    await DioHelperChat.postData(
+            url: CacheHelper.getBoolean(key: 'base_url') + "get_chat",
+            data: {
+              "jsonrpc": "2:0",
+              "params": {"student_id": std, "teacher_id": teacher_id}
+            },
+            token: token)
+        .then(
+      (value) async {
+        chatTeacher = ChatTeacher.fromJson(value.data);
+        messages = chatTeacher!.result!.messages!;
         emit(AppChat());
       },
     ).catchError((onError) {
       print(onError);
-      print("------------------------------------------rrrrrrrttttt"+teacher_id+"  "+std);
-
+      print("------------------------------------------rrrrrrrttttt" +
+          teacher_id +
+          "  " +
+          std);
     });
   }
 
-  getLastChat( String std,String teacher_id) async {
+  getLastChat(String std, String teacher_id) async {
     // CacheHelper.getBoolean(key: 'base_url')
 
     String? token;
@@ -276,55 +276,59 @@ class AppCubit extends Cubit<AppStates> {
     } else {
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"get_last_chat_student", data: {
-      "jsonrpc":"2:0",
-      "params":{
-        "student_id":std,
-        "teacher_id":teacher_id
-      }
-
-    }, token: token).then(
-          (value) async {
+    await DioHelperChat.postData(
+            url: CacheHelper.getBoolean(key: 'base_url') +
+                "get_last_chat_student",
+            data: {
+              "jsonrpc": "2:0",
+              "params": {"student_id": std, "teacher_id": teacher_id}
+            },
+            token: token)
+        .then(
+      (value) async {
         chatTeacher = ChatTeacher.fromJson(value.data);
         messages += chatTeacher!.result!.messages!;
-        print("---------rrrr "+messages.length.toString());
+        print("---------rrrr " + messages.length.toString());
         emit(AppChat());
       },
     ).catchError((onError) {
       print(onError);
-      print("------------------------------------------296"+teacher_id+"  "+std);
-
+      print("------------------------------------------296" +
+          teacher_id +
+          "  " +
+          std);
     });
   }
 
-  postChat( String std,String teacher_id,String message,List files) async {
+  postChat(String std, String teacher_id, String message, List files) async {
     // CacheHelper.getBoolean(key: 'base_url')
-print(std);
-print(teacher_id);
-print(message);
-print(CacheHelper.getBoolean(key: 'base_url')+"post_chat");
+    print(std);
+    print(teacher_id);
+    print(message);
+    print(CacheHelper.getBoolean(key: 'base_url') + "post_chat");
     String? token;
 
     if (login_info?.authorization != null) {
-
       token = login_info?.authorization.toString();
     } else {
-
       token = CacheHelper.getBoolean(key: 'authorization');
     }
     print(token);
-    await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"post_chat", data: {
-      "jsonrpc":"2:0",
-      "params":{
-        "student_id":std,
-        "teacher_id":teacher_id,
-        "message":message,
-        "attached_files":files
-      }
-
-    }, token: token).then(
-          (value) async {
-print(value.data);
+    await DioHelperChat.postData(
+            url: CacheHelper.getBoolean(key: 'base_url') + "post_chat",
+            data: {
+              "jsonrpc": "2:0",
+              "params": {
+                "student_id": std,
+                "teacher_id": teacher_id,
+                "message": message,
+                "attached_files": files
+              }
+            },
+            token: token)
+        .then(
+      (value) async {
+        print(value.data);
 
         emit(AppChat());
       },
@@ -333,33 +337,35 @@ print(value.data);
       print(onError);
     });
   }
-  getallConversation( String std) async {
+
+  getallConversation(String std) async {
     // CacheHelper.getBoolean(key: 'base_url')
 
     String? token;
 
     if (login_info?.authorization != null) {
-
       token = login_info?.authorization.toString();
     } else {
-
       token = CacheHelper.getBoolean(key: 'authorization');
       // print( CacheHelper.getBoolean(key: 'base_url'));
     }
+    print(std);
+    print(token);
+    print(CacheHelper.getBoolean(key: 'base_url') + "get_all_teacher_chat");
+    await DioHelperChat.postData(
+            url: CacheHelper.getBoolean(key: 'base_url') +
+                "get_all_teacher_chat",
+            data: {
+              "jsonrpc": "2:0",
+              "params": {"student_id": std}
+            },
+            token: token)
+        .then(
+      (value) async {
+        print(value.data);
+        conversation = Conversation.fromJson(value.data);
 
-    await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"get_all_teacher_chat", data: {
-      "jsonrpc":"2:0",
-      "params":{
-        "student_id":std
-      }
-
-    }, token: token).then(
-          (value) async {
-            print(value.data);
-            conversation = Conversation.fromJson(value.data);
-
-            teachers = conversation!.result!.teachers!;
-
+        teachers = conversation!.result!.teachers!;
 
         emit(AppConversation());
       },
@@ -368,31 +374,35 @@ print(value.data);
       print("----------");
     });
   }
-  getUrlAtt( String attached_type,String attached_id,String attached_data) async {
+
+  getUrlAtt(
+      String attached_type, String attached_id, String attached_data) async {
     // CacheHelper.getBoolean(key: 'base_url')
 
     String? token;
     if (login_info?.authorization != null) {
       token = login_info?.authorization.toString();
     } else {
-
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"download_attachment", data: {
-      "jsonrpc":"2:0",
-      "params":{
-
-        "attachment_type":attached_type,
-        "attachment_id":attached_id,
-        "lang":CacheHelper.getBoolean(key: 'lang')
-      }
-
-    }, token: token).then(
-          (value) async {
-            // print(value.data);
-            attUrl = AttUrl.fromJson(value.data);
-            // print(value.data);
-            resultUrl=attUrl!.result!;
+    await DioHelperChat.postData(
+            url:
+                CacheHelper.getBoolean(key: 'base_url') + "download_attachment",
+            data: {
+              "jsonrpc": "2:0",
+              "params": {
+                "attachment_type": attached_type,
+                "attachment_id": attached_id,
+                "lang": CacheHelper.getBoolean(key: 'lang')
+              }
+            },
+            token: token)
+        .then(
+      (value) async {
+        // print(value.data);
+        attUrl = AttUrl.fromJson(value.data);
+        // print(value.data);
+        resultUrl = attUrl!.result!;
         //
         // teachers = conversation!.result!.teachers!;
 
@@ -402,28 +412,29 @@ print(value.data);
       // print(onError);
     });
   }
-  deleteUrlAtt( String attached_name) async {
+
+  deleteUrlAtt(String attached_name) async {
     // CacheHelper.getBoolean(key: 'base_url')
 
     String? token;
 
     if (login_info?.authorization != null) {
-
       token = login_info?.authorization.toString();
     } else {
-
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    await DioHelperChat.postData(url: CacheHelper.getBoolean(key: 'base_url')+"remove_attachment", data: {
-      "jsonrpc":"2:0",
-      "params":{
-
-        "attachment_name":attached_name,
-      }
-
-    }, token: token).then(
-          (value) async {
-            print(value.data);
+    await DioHelperChat.postData(
+            url: CacheHelper.getBoolean(key: 'base_url') + "remove_attachment",
+            data: {
+              "jsonrpc": "2:0",
+              "params": {
+                "attachment_name": attached_name,
+              }
+            },
+            token: token)
+        .then(
+      (value) async {
+        print(value.data);
 
         //
         // teachers = conversation!.result!.teachers!;
@@ -434,13 +445,16 @@ print(value.data);
       print(onError);
     });
   }
+
   void isObscur() {
     isObscur1 = !isObscur1;
     emit(AppObscurState());
   }
 
   Future<bool> internetConnectionChecker() async {
-    bool result = await InternetConnectionChecker().hasConnection;
+    bool result =
+        await InternetConnectionChecker.createInstance().hasConnection;
+    print(result);
     if (result == true) {
       return true;
     } else {
@@ -450,9 +464,17 @@ print(value.data);
 
   Future Login(String name, String pass, String schoolName) async {
     db_name = schoolName;
-
+    print("0000000000009999");
     if (await internetConnectionChecker()) {
       await FirebaseMessaging.instance.getToken().then((token) async {
+        print({
+          'user_name': name,
+          'password': pass,
+          'platform': Platform.isAndroid ? 'android' : 'ios',
+          'mobile_token': token,
+          'school_name': schoolName
+        });
+        print("0000000000009999");
         var response = await DioHelper.postData(data: {
           'user_name': name,
           'password': pass,
@@ -495,7 +517,6 @@ print(value.data);
                     token: CacheHelper.getBoolean(key: 'authorization'))
                 .then(
               (value) async {
-
                 notification = Notification_api.fromJson(value.data);
                 list_notif = await notification!.notifications;
                 status = 'OK';
@@ -529,9 +550,7 @@ print(value.data);
     // });
   }
 
-
   Future<void> getChildren() async {
-
     String? token;
     bool t;
     if (login_info?.authorization != null) {
@@ -587,7 +606,6 @@ print(value.data);
       end_date = fromTo.toString();
     }
 
-
     var responseKids = await DioHelper.postData(
             url: Kids_history,
             data: {
@@ -597,7 +615,6 @@ print(value.data);
             token: CacheHelper.getBoolean(key: 'authorization'))
         .then(
       (value) {
-
         notification = Notification_api.fromJson(value.data);
         list_notif = notification!.notifications;
       },
@@ -792,11 +809,10 @@ print(value.data);
     var responseAss =
         await DioHelper.getData(url: Get_Ass + student_id, token: token).then(
       (value) async {
-        subject_odoo=[];
+        subject_odoo = [];
         modelAss = ModelAss.fromJson(value.data);
         list_Ass = modelAss!.result!;
-        for( int i=0;i<list_Ass.length;i++)
-        {
+        for (int i = 0; i < list_Ass.length; i++) {
           subject_odoo.add(list_Ass[i].subject);
         }
         subject_odoo = subject_odoo.toSet().toList();
@@ -819,11 +835,10 @@ print(value.data);
     var responseExam =
         await DioHelper.getData(url: Get_Exam + student_id, token: token).then(
       (value) async {
-        subject_odoo=[];
+        subject_odoo = [];
         modelExam = ModelExam.fromJson(value.data);
         list_Exam = modelExam!.result!;
-        for( int i=0;i<list_Exam.length;i++)
-        {
+        for (int i = 0; i < list_Exam.length; i++) {
           subject_odoo.add(list_Exam[i].subject);
         }
         subject_odoo = subject_odoo.toSet().toList();
@@ -857,8 +872,7 @@ print(value.data);
     ).catchError((onError) {
       // print("-----");
       // print(onError);
-
-        });
+    });
   }
 
   Future<void> getCalendar(String student_id) async {
@@ -888,12 +902,12 @@ print(value.data);
 
         final List<Meeting> meetings = <Meeting>[];
         for (int i = 0; i < list_calendar.length; i++) {
-          if(list_calendar[i].startDate.toString().isNotEmpty){
+          if (list_calendar[i].startDate.toString().isNotEmpty) {
             DateTime today = DateFormat('dd MMM yyyy')
                 .parse(list_calendar[i].startDate.toString());
             // final DateTime today = DateTime.now();
             final DateTime startTime =
-            DateTime(today.year, today.month, today.day, 9);
+                DateTime(today.year, today.month, today.day, 9);
             final DateTime endTime = startTime.add(const Duration(hours: 2));
             meetings.add(Meeting(
               from: startTime,
@@ -902,11 +916,10 @@ print(value.data);
               background: Color(0xff3c92d0),
               isAllDay: true,
             ));
-          }
-          else{
+          } else {
             final DateTime today = DateTime.now();
             final DateTime startTime =
-            DateTime(today.year, today.month, today.day, 9);
+                DateTime(today.year, today.month, today.day, 9);
             final DateTime endTime = startTime.add(const Duration(hours: 2));
             meetings.add(Meeting(
               from: startTime,
@@ -916,7 +929,6 @@ print(value.data);
               isAllDay: true,
             ));
           }
-
         }
 
         allMeetings = MeetingDataSource(meetings);
@@ -970,10 +982,6 @@ print(value.data);
         innerWeeklyPlan = InnerWeeklyPlan.fromJson(value.data);
 
         for (int i = 0; i < innerWeeklyPlan!.result!.columns!.length; i++) {
-
-
-
-
           day.add(
             Tab(
                 text: innerWeeklyPlan!.result!.columns![i].day.toString()[0] +
@@ -985,7 +993,6 @@ print(value.data);
               innerWeeklyPlan!.result!.columns![i].day.toString()[2]);
           // print("fffff"+day_num);
           if (i == 0) {
-
             day_name.add(innerWeeklyPlan!.result!.columns![i].day.toString());
             // print(day_name);
             day_num.add(i);
@@ -1081,11 +1088,10 @@ print(value.data);
       (value) async {
         allWorksheet = AllWorksheet.fromJson(value.data);
         list_allWorkSheet = allWorksheet!.result!;
-        subject_odoo=[];
-        for( int i=0;i<list_allWorkSheet.length;i++)
-          {
-            subject_odoo.add(list_allWorkSheet[i].subject);
-          }
+        subject_odoo = [];
+        for (int i = 0; i < list_allWorkSheet.length; i++) {
+          subject_odoo.add(list_allWorkSheet[i].subject);
+        }
 
         subject_odoo = subject_odoo.toSet().toList();
         emit(AppAllWorkSheetState());
@@ -1141,7 +1147,6 @@ print(value.data);
     ).catchError((onError) {
       print("object");
       print(onError);
-      
     });
   }
 
@@ -1169,9 +1174,6 @@ print(value.data);
     ).catchError((onError) {});
   }
 
-
-
-
   Future<void> logout() async {
     String? token;
     bool t;
@@ -1184,16 +1186,12 @@ print(value.data);
     }
 
     var responseBadges =
-    await DioHelper.postData(url: Logout ,data: {}, token: token)
-        .then(
-          (value) async {
+        await DioHelper.postData(url: Logout, data: {}, token: token).then(
+      (value) async {
         emit(AppLogoutState());
       },
-    ).catchError((onError) {
-
-    });
+    ).catchError((onError) {});
   }
-
 
   Future<void> getAllAllergies(String student_id) async {
     String? token;
@@ -1205,13 +1203,13 @@ print(value.data);
       t = false;
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    var responselAllEvents =
-    await DioHelper.getData(url: Get_All_Allergies +'/'+ student_id , token: token)
+    var responselAllEvents = await DioHelper.getData(
+            url: Get_All_Allergies + '/' + student_id, token: token)
         .then(
-          (value) async {
-            allergies = Allergies.fromJson(value.data);
+      (value) async {
+        allergies = Allergies.fromJson(value.data);
 
-            result_Allergies = allergies!.result!;
+        result_Allergies = allergies!.result!;
         // print(result_Allergies[0].name);
 
         emit(AppProductState());
@@ -1232,30 +1230,30 @@ print(value.data);
       token = CacheHelper.getBoolean(key: 'authorization');
     }
 // print("kfkkfkfkfkfkffkfk");
-    if(std.isNotEmpty){
-    await DioHelper.postData(
-        url: Get_canteen,
-        data: {
-          "student_id": AppCubit.std,
+    if (std.isNotEmpty) {
+      await DioHelper.postData(
+              url: Get_canteen,
+              data: {
+                "student_id": AppCubit.std,
+              },
+              token: CacheHelper.getBoolean(key: 'authorization'))
+          .then(
+        (value) async {
+          canteen_Student = Canteen_Student.fromJson(value.data);
 
+          bannedFood = canteen_Student!.bannedFood!.toString();
+          spending = canteen_Student!.spending!;
+          schduleMeals = canteen_Student!.schduleMeals!;
+          foodAllegies = canteen_Student!.foodAllegies!;
+          // print("0000000");
+          // print(canteen_Student!.spending!);
+
+          emit(AppProductState());
         },
-        token: CacheHelper.getBoolean(key: 'authorization'))
-        .then(
-          (value) async {
-            canteen_Student = Canteen_Student.fromJson(value.data);
-
-            bannedFood = canteen_Student!.bannedFood!.toString();
-            spending = canteen_Student!.spending!;
-            schduleMeals = canteen_Student!.schduleMeals!;
-            foodAllegies = canteen_Student!.foodAllegies!;
-            // print("0000000");
-            // print(canteen_Student!.spending!);
-
-        emit(AppProductState());
-      },
-    ).catchError((onError) {
-      print(onError);
-    });}
+      ).catchError((onError) {
+        print(onError);
+      });
+    }
   }
 
   Future<void> getTimeTable(String student_id) async {
@@ -1268,13 +1266,12 @@ print(value.data);
       t = false;
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    var responselWeeklePlan = await DioHelper.getData(
-        url: Get_Time_Table + student_id ,
-        token: token)
-        .then(
-          (value) async {
-            print("ffffggbbbbb");
-            print(value.data);
+    var responselWeeklePlan =
+        await DioHelper.getData(url: Get_Time_Table + student_id, token: token)
+            .then(
+      (value) async {
+        print("ffffggbbbbb");
+        print(value.data);
         day.clear();
         day_week.clear();
         day_num.clear();
@@ -1283,10 +1280,6 @@ print(value.data);
         tableTime = TableTime.fromJson(value.data);
 
         for (int i = 0; i < tableTime!.result!.columns!.length; i++) {
-
-
-
-
           day.add(
             Tab(
                 text: tableTime!.result!.columns![i].day.toString()[0] +
@@ -1298,7 +1291,6 @@ print(value.data);
               tableTime!.result!.columns![i].day.toString()[2]);
           // print("fffff"+day_num);
           if (i == 0) {
-
             day_name.add(tableTime!.result!.columns![i].day.toString());
             // print(day_name);
             day_num.add(i);
@@ -1314,12 +1306,8 @@ print(value.data);
       },
     ).catchError((onError) {
       print("fffffggggbbbb");
-
-
-
     });
   }
-
 
   Future<void> getCategory() async {
     String? token;
@@ -1332,20 +1320,15 @@ print(value.data);
       token = CacheHelper.getBoolean(key: 'authorization');
     }
 
-    await DioHelper.getData(url: Get_Category , token: token)
-        .then(
-          (value) async {
-            menu_Cat = Menu_Cat.fromJson(value.data);
-            menu = menu_Cat!.result!;
-
+    await DioHelper.getData(url: Get_Category, token: token).then(
+      (value) async {
+        menu_Cat = Menu_Cat.fromJson(value.data);
+        menu = menu_Cat!.result!;
 
         emit(AppProductState());
       },
-    ).catchError((onError) {
-    });
+    ).catchError((onError) {});
   }
-
-
 
   Future<void> getItem() async {
     String? token;
@@ -1358,18 +1341,16 @@ print(value.data);
       token = CacheHelper.getBoolean(key: 'authorization');
     }
 
-    await DioHelper.getData(url: Get_Item , token: token)
-        .then(
-          (value) async {
-            // print(value.data);
-            item_model = Item_model.fromJson(value.data);
-            category = item_model!.category!;
-            product= item_model!.product!;
+    await DioHelper.getData(url: Get_Item, token: token).then(
+      (value) async {
+        // print(value.data);
+        item_model = Item_model.fromJson(value.data);
+        category = item_model!.category!;
+        product = item_model!.product!;
 
         emit(AppProductState());
       },
     ).catchError((onError) {
-      print("d''d'd'd'd'd'dd'd''d");
       print(onError);
     });
   }
@@ -1386,17 +1367,16 @@ print(value.data);
     }
 
     await DioHelper.postData(
-        url: Get_banned_student,
-        data: {
-          "student_id": AppCubit.std,
-
-        },
-        token: CacheHelper.getBoolean(key: 'authorization'))
+            url: Get_banned_student,
+            data: {
+              "student_id": AppCubit.std,
+            },
+            token: CacheHelper.getBoolean(key: 'authorization'))
         .then(
-          (value) async {
-            print(value.data);
+      (value) async {
+        print(value.data);
         //      static List<Banned_student> DateIte = [];
-            //   static List<Banned_student> DataCat = [];
+        //   static List<Banned_student> DataCat = [];
         banned_student = Banned_student.fromJson(value.data);
         dateIte = banned_student!.dateIte!;
         dataCat = banned_student!.dataCat!;
@@ -1412,6 +1392,7 @@ print(value.data);
       print(onError);
     });
   }
+
   Future<void> getFood(int day_id) async {
     String? token;
     bool t;
@@ -1424,19 +1405,16 @@ print(value.data);
     }
 
     await DioHelper.postData(
-        url: Get_food_student,
-        data: {
-          "student_id": AppCubit.std,
-          "day_id": day_id,
-        },
-        token: CacheHelper.getBoolean(key: 'authorization'))
+            url: Get_food_student,
+            data: {
+              "student_id": AppCubit.std,
+              "day_id": day_id,
+            },
+            token: CacheHelper.getBoolean(key: 'authorization'))
         .then(
-          (value) async {
-
+      (value) async {
         food_student = Food_student.fromJson(value.data);
         dateItem = food_student!.dateItem!;
-
-
 
         emit(AppProductState());
       },
@@ -1444,6 +1422,7 @@ print(value.data);
       print(onError);
     });
   }
+
   Future<void> getMarks(String student_id) async {
     String? token;
     bool t;
@@ -1454,26 +1433,22 @@ print(value.data);
       t = false;
       token = CacheHelper.getBoolean(key: 'authorization');
     }
-    var responseKClinic =
-    await DioHelper.getData(url: Get_mark_student + student_id, token: token)
+    var responseKClinic = await DioHelper.getData(
+            url: Get_mark_student + student_id, token: token)
         .then(
-          (value) async {
-            print(value.data);
-            print("---------------");
+      (value) async {
+        print(value.data);
+        print("---------------");
         markM = mark.fromJson(value.data);
         allExam = markM!.allExam!;
-        code_yesr=markM!.code!;
-
+        code_yesr = markM!.code!;
 
         emit(AppClinicState());
       },
     ).catchError((onError) {
-print("llflfllflflflf");
+      print("llflfllflflflf");
       print(onError);
-
-
     });
   }
 //  dateItem
-
 }
